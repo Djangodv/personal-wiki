@@ -1,0 +1,52 @@
+@startuml activity-diagram
+
+start
+
+group Initial {
+
+    :New journal entry;
+    :Note layout snippet is triggered;
+    :Automatic commit;
+
+}
+
+group Build process {
+    :Call Github API to retrieve file names from other repository;
+    :Fetch content inside each file;
+    :Parse .md with Marked;
+    ' Sub-actions
+    ** Add HTML href attributes
+    ** Extract header/tag data
+
+    ' note right: With a build.js you'd still be \n able to preview locally
+
+    :Create HTML pages per tag;
+
+    :Transform .md text into correct HTML layout;
+
+    note right: Either within the Marked renderer or using JS \n functions to manipulate the text object
+
+    :Populate sidebar with links based on tags;
+
+    :Apply masonry layout;
+
+    :Highlight code;
+
+}
+
+group Website {
+
+    switch (user interaction?)
+    case (resized browser window)
+        :Toggle masonry layout;
+    ' case (search bar activated)
+    '     :?;
+    case (expand headers \n button clicked)
+        :Toggle dropdown menu;
+    endswitch
+
+}
+
+stop
+
+@enduml
