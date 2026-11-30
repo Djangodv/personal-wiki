@@ -1,0 +1,31 @@
+// See https://go.microsoft.com/fwlink/?LinkId=733558
+// for the documentation about the tasks.json format
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Open journal entry",
+			"type": "shell",
+			"command": "dev-shell -c 'python3 .vscode/append_entry.py'",
+			"isBackground": true,
+			"presentation": {
+				"reveal": "never"
+			}
+			// "problemMatcher": []
+		},
+		{
+			"label": "Open new editor right",
+			"command": "${command:workbench.action.newGroupRight}"
+		},
+		{
+			"label": "Move cursor to bottom",
+			"command": "${command:cursorBottom}"
+
+		},
+		{
+			"label": "VSCode entry command",
+			"dependsOn": ["Open new editor right", "Open journal entry", "Move cursor to bottom"],
+			"dependsOrder": "sequence" // Or parallel
+		}
+	]
+}
